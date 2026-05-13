@@ -34,12 +34,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'vue-vendor': ['vue', 'vue-router'],
-          ui: [
-            './src/components/Hero.vue',
-            './src/components/Navbar.vue',
-            './src/components/Footer.vue',
-          ],
+          'vue-vendor': ['vue', 'vue-router', 'pinia'],
         },
       },
     },
