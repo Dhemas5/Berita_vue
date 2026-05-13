@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Berita Vue</title>
+    <script>
+      // GitHub Pages SPA redirect trick
+      // Simpan path asli ke sessionStorage, lalu redirect ke index
+      var repo = '/Berita_vue'
+      var path = window.location.pathname
+      var search = window.location.search
+      var hash = window.location.hash
+
+      // Encode path sebagai query string agar tidak hilang
+      var redirect = repo + '/?p=' + path.slice(repo.length + 1).replace(/&/g, '~and~') + (search ? '&q=' + search.slice(1).replace(/&/g, '~and~') : '') + hash
+      window.location.replace(redirect)
+    </script>
+  </head>
+  <body></body>
+</html>
