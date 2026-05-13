@@ -1,10 +1,25 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="id">
   <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vite App</title>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/Berita_vue/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Berita Vue — Berita Indonesia Terkini</title>
+    <!-- GitHub Pages SPA redirect handler -->
+    <script>
+      (function () {
+        var query = window.location.search
+        if (query && query.slice(1, 2) === 'p') {
+          var searchParams = query.slice(1).split('&')
+          var path = searchParams[0].slice(2).replace(/~and~/g, '&')
+          var rest = searchParams.slice(1).map(function (s) { return s.slice(2).replace(/~and~/g, '&') })
+          window.history.replaceState(
+            null, null,
+            '/Berita_vue/' + path + (rest.length ? '?' + rest.join('&') : '') + window.location.hash
+          )
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>
