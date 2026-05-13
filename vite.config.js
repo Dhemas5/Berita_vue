@@ -4,7 +4,6 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
-// https://vite.dev/config/
 export default defineConfig({
   base: '/Berita_vue/',
 
@@ -16,25 +15,17 @@ export default defineConfig({
     },
   },
 
-  server: {
-    host: 'localhost',
-    port: 5173,
-    strictPort: false,
-  },
-
   build: {
     outDir: 'dist',
     sourcemap: false,
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-      },
-    },
+    minify: 'esbuild', // pakai esbuild (lebih simpel)
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vue-vendor': ['vue', 'vue-router', 'pinia'],
+        // ✅ Harus pakai function (Vite 8)
+        manualChunks: (id) => {
+          if (id.includes('node_modules')) {
+            return 'vendor'
+          }
         },
       },
     },
